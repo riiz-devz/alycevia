@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alycevia Store - Login</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        /* Variabel Warna */
+        :root {
+            --color-pink-neon: #FF69B4; 
+            --color-pink-soft: #ffc0cb; 
+            --color-black: #000000; 
+            --color-dark-gray: #1b1b1b;
+            --color-yellow-neon: #FFF000; /* Kuning Neon Baru */
+            --color-blue-light: #00FFFF; /* Tetap ada untuk kontras bintang/harga */
+            --star-color: #ffffff; 
+        }
+        
+        /* Reset Global */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #f0f0f0;
+        }
+        
+        /* ------------------------------------- */
+        /* --- LOGIN PAGE STYLES --- */
+        /* ------------------------------------- */
+        .login-page {
+            background-color: var(--color-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative; 
+        }
+        
+        /* --- ANIMASI BULAN GIF DI HALAMAN LOGIN --- */
+        .rotating-moon-gif {
+            position: absolute;
+            width: 200px; 
+            height: 200px;
+            top: 10%; 
+            right: 10%;
+            /* Ganti dengan URL GIF bulan Anda yang asli */
+            background: url('https://i.ibb.co/hX7L6G3/rotating-moon.gif') no-repeat center center / contain;
+            opacity: 0.3; 
+            z-index: 1; 
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)); 
+        }
+
+        .login-box {
+            background: var(--color-dark-gray);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 10px var(--color-pink-neon), 0 0 40px var(--color-pink-neon), 0 0 80px rgba(255, 105, 180, 0.5);
+        }
+        .neon-text {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 7px var(--color-pink-soft), 0 0 10px #fff, 0 0 21px var(--color-pink-neon), 0 0 42px var(--color-pink-neon);
+        }
+        .neon-text-sub {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            color: var(--color-pink-soft);
+            text-shadow: 0 0 5px var(--color-pink-neon);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--color-pink-neon);
+            background: var(--color-black);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .login-box input:focus {
+            border-color: #fff;
+            box-shadow: 0 0 5px var(--color-pink-neon), 0 0 10px var(--color-pink-neon);
+        }
+        .neon-button {
+            width: 100%;
+            padding: 12px;
+            background: var(--color-pink-neon);
+            color: var(--color-black);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s, color 0.3s;
+            box-shadow: 0 0 5px var(--color-pink-neon);
+        }
+        .neon-button:hover {
+            background: #fff;
+            color: var(--color-pink-neon);
+            box-shadow: 0 0 15px var(--color-pink-neon), 0 0 30px var(--color-pink-neon);
+        }
+        
+        /* ------------------------------------- */
+        /* --- AURORA BOREALIS (Home Screen) --- */
+        /* ------------------------------------- */
+        #aurora-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3; 
+            
+            /* --- PERUBAHAN UTAMA DI SINI: HITAM, KUNING NEON, PINK NEON --- */
+            background: linear-gradient(
+                -45deg, 
+                var(--color-black), 
+                var(--color-yellow-neon), 
+                var(--color-black), 
+                var(--color-pink-neon),
+                var(--color-black)
+            );
+            /* --- END PERUBAHAN --- */
+
+            background-size: 400% 400%;
+            animation: aurora-movement 25s ease infinite;
+            opacity: 0.8; /* Sedikit lebih pekat */
+            display: none;
+        }
+        @keyframes aurora-movement {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container untuk bintang berjalan */
+        .moving-stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2; 
+            background: transparent;
+            overflow: hidden; 
+            display: none; 
+            pointer-events: none; 
+        }
+
+        .shooting-star {
+            position: absolute;
+            background: linear-gradient(to right, transparent, var(--star-color), transparent);
+            border-radius: 50%;
+            width: 2px;
+            height: 2px;
+            opacity: 0;
+            animation: shoot 5s linear infinite; 
+            transform-origin: 100% 50%; 
+        }
+        
+        @keyframes shoot {
+            0% { 
+                transform: translate(0, 0) rotate(-45deg); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; } 
+            60% { opacity: 0; } 
+            100% { 
+                transform: translate(200vw, 200vh) rotate(-45deg); 
+                opacity: 0; 
+            }
+        }
+
+        /* ------------------------------------- */
+        /* --- HOME PAGE STYLES --- */
+        /* ------------------------------------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .home-body {
+            background-color: var(--color-black); 
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.8); 
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 20;
+            border-bottom: 2px solid var(--color-pink-soft);
+        }
+        .product-section {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .product-section h3 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: var(--color-pink-neon);
+            text-shadow: 0 0 3px var(--color-pink-neon);
+            text-align: center;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: rgba(27, 27, 27, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--color-pink-soft);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+        }
+        .product-image {
+            width: 100%;
+            height: 150px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .product-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--color-pink-neon);
+        }
+        .price {
+            display: block;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--color-yellow-neon); /* Ubah warna harga menjadi kuning neon */
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--color-yellow-neon);
+        }
+        .buy-button {
+            background: var(--color-pink-neon);
+            color: var(--color-black);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .buy-button:hover {
+            background: var(--color-pink-soft);
+        }
+        
+        /* ------------------------------------- */
+        /* --- TRANSAKSI QRIS PAGE STYLES --- */
+        /* ------------------------------------- */
+        .transaction-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            display: none; 
+            flex-direction: column;
+        }
+        .transaction-box {
+            background: var(--color-dark-gray);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 20px var(--color-pink-neon), 0 0 60px rgba(255, 105, 180, 0.7);
+        }
+        .transaction-box h3 {
+            font-size: 2em;
+            color: var(--color-pink-neon);
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--color-pink-neon);
+        }
+        .qris-image {
+            max-width: 80%;
+            height: auto;
+            border: 2px solid var(--color-pink-soft);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .close-button {
+            background: var(--color-pink-neon);
+            color: var(--color-black);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .close-button:hover {
+            background: var(--color-pink-soft);
+        }
+        .copy-button {
+            background: var(--color-yellow-neon); /* Ubah tombol salin menjadi kuning neon */
+            color: var(--color-black);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: background 0.3s;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            background: rgba(17, 17, 17, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    
+    <div id="login-screen" class="neon-container">
+        <div class="rotating-moon-gif"></div>
+        
+        <div class="login-box">
+            <h1 class="neon-text">A L Y C E V I A</h1>
+            <h2 class="neon-text-sub">S T O R E</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="neon-button">M A S U K</button>
+            </form>
+            <p class="neon-text-small">Hanya untuk member.</p>
+        </div>
+    </div>
+    
+    <div id="aurora-background"></div>
+    
+    <div class="moving-stars-container" id="stars-container"></div>
+    
+    <div id="home-screen" style="display:none;">
+        <header>
+            <div class="container">
+                <h1 class="store-name">🎀 Alycevia Store 🎀</h1>
+                <nav>
+                    <a href="#premium">Aplikasi Premium</a>
+                    <a href="#plp">PLP</a>
+                    <a href="#sewa">Sewa Bot WA</a>
+                    <a href="#" id="logout-button">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="hero">
+                <h2>Welcome All</h2>
+                <p>Store Terbaik Dan Termurah Sepanjang Hari</p>
+            </section>
+
+            <section id="premium" class="product-section">
+                <h3>📱 Aplikasi Premium Pilihan</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://files.catbox.moe/ia8zo5.jpg" alt="Netflix Premium" class="product-image">
+                        <h4>Netflix Premium</h4>
+                        <p>Paket berbagi 1 bulan. Kualitas Ultra HD.</p>
+                        <span class="price">Rp 20.000</span>
+                        <button class="buy-button" data-product="Netflix Premium" data-price="20000">Beli Sekarang</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://files.catbox.moe/6mnz14.jpg" alt="Spotify Premium" class="product-image">
+                        <h4>Spotify Premium</h4>
+                        <p>Akun pribadi 3 bulan. Bebas iklan.</p>
+                        <span class="price">Rp 25.000</span>
+                        <button class="buy-button" data-product="Spotify Premium" data-price="25000">Beli Sekarang</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://files.catbox.moe/nko1if.jpg" alt="YouTube Premium" class="product-image">
+                        <h4>YouTube Premium</h4>
+                        <p>Akses 1 bulan penuh. Nonton Tanpa Batas.</p>
+                        <span class="price">Rp 10.000</span>
+                        <button class="buy-button" data-product="YouTube Premium" data-price="10000">Beli Sekarang</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="plp" class="product-section">
+                <h3>💎 Produk Lisensi Pribadi (PLP)</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                         <img src="https://files.catbox.moe/l3f8vd.jpg" alt="Template Desain Canva (PLP)" class="product-image">
+                        <h4>Template Desain Canva (PLP)</h4>
+                        <p>100+ Template siap jual ulang dengan lisensi penuh.</p>
+                        <span class="price">Rp 3.000</span>
+                        <button class="buy-button" data-product="Template Desain Canva (PLP)" data-price="3000">Detail & Lisensi</button>
+                    </div>
+                    <div class="product-card">
+                         <img src="https://files.catbox.moe/l3f8vd.jpg" alt="Ebook Bisnis Online (PLP)" class="product-image">
+                        <h4>Ebook Bisnis Online (PLP)</h4>
+                        <p>Kumpulan Ebook panduan bisnis online siap jual.</p>
+                        <span class="price">Rp 5.000</span>
+                        <button class="buy-button" data-product="Ebook Bisnis Online (PLP)" data-price="5000">Detail & Lisensi</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sewa" class="product-section">
+                <h3>🤖 Jasa Sewa Bot WA Profesional</h3>
+                <div class="product-grid">
+                    <div class="product-card is-service">
+                        <img src="https://files.catbox.moe/fpvnjf.jpg" alt="Paket Bot WA Basic" class="product-image">
+                        <h4>Paket Bot WA Basic</h4>
+                        <p>Auto-reply, notifikasi order, 500 pesan/hari.</p>
+                        <span class="price">Mulai Rp 10.000/bln</span>
+                        <button class="buy-button" data-product="Sewa Bot WA Basic" data-price="10000">Konsultasi</button>
+                    </div>
+                    <div class="product-card is-service">
+                        <img src="https://files.catbox.moe/9kxju8.jpg" alt="Paket Bot WA Premium" class="product-image">
+                        <h4>Paket Bot WA Premium</h4>
+                        <p>Integrasi API, unlimited pesan, support 24/7.</p>
+                        <span class="price">Mulai Rp 12.000/bln</span>
+                        <button class="buy-button" data-product="Sewa Bot WA Premium" data-price="12000">Konsultasi</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Alycevia Store. Digital Premium Solutions.</p>
+        </footer>
+    </div>
+
+    <div id="transaction-screen" class="transaction-page">
+        <div class="transaction-box">
+            <h3>Pembayaran QRIS</h3>
+            <p>Silakan scan QR Code di bawah ini untuk menyelesaikan pembayaran:</p>
+            <img src="https://files.catbox.moe/fa4hgz.jpg" alt="QRIS Pembayaran" class="qris-image"> 
+            <p>Total Pembayaran: <strong id="transaction-amount">Rp 0</strong></p>
+            <p>ID Transaksi: <span id="transaction-id">#AW12345</span> <button class="copy-button" onclick="copyTransactionId()">Salin</button></p>
+            <p style="font-size: 0.9em; color: var(--color-pink-soft);">Kirim Bukti Transfer Ke Wa Admin +62 821-3533-0426, Mohon sertakan ID Transaksi saat konfirmasi pembayaran.</p>
+            <button class="close-button" onclick="closeTransaction()">Selesai & Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Referensi Elemen DOM ---
+        const loginForm = document.getElementById('loginForm');
+        const loginScreen = document.getElementById('login-screen');
+        const homeScreen = document.getElementById('home-screen');
+        const auroraBackground = document.getElementById('aurora-background');
+        const starsContainer = document.getElementById('stars-container');
+        const transactionScreen = document.getElementById('transaction-screen');
+        const transactionAmount = document.getElementById('transaction-amount');
+        const transactionId = document.getElementById('transaction-id');
+        const buyButtons = document.querySelectorAll('.buy-button');
+        const logoutButton = document.getElementById('logout-button');
+
+        // --- Fungsionalitas Login ---
+        document.addEventListener('DOMContentLoaded', () => {
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+
+                    // --- Logika Verifikasi Sederhana untuk demo ---
+                    if (username === 'alycevia' && password === 'alycevia01') {
+                        loginScreen.style.display = 'none';
+                        document.body.classList.remove('login-page');
+
+                        homeScreen.style.display = 'block';
+                        auroraBackground.style.display = 'block';
+                        starsContainer.style.display = 'block'; 
+                        document.body.classList.add('home-body'); 
+                        
+                        alert('Login Berhasil! Selamat datang di Alycevia Store.');
+                        generateMovingStars(); 
+                    } else {
+                        alert('Username atau Password salah. Silakan coba lagi. (Tanya Admin Passwordnya Apa)');
+                    }
+                });
+            }
+        });
+
+        // --- Fungsionalitas Logout ---
+        if (logoutButton) {
+            logoutButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Anda telah logout. Sampai jumpa kembali!');
+                homeScreen.style.display = 'none';
+                auroraBackground.style.display = 'none';
+                starsContainer.style.display = 'none';
+                document.body.classList.remove('home-body');
+
+                loginScreen.style.display = 'flex';
+                document.body.classList.add('login-page');
+
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            });
+        }
+
+        // --- Fungsionalitas Bintang Berjalan (Shooting Stars) ---
+        function generateMovingStars() {
+            const numStars = 20; 
+            starsContainer.innerHTML = ''; 
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+
+                const size = Math.random() * 2 + 1; 
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                star.style.animationDelay = `${Math.random() * 10}s`; 
+                star.style.animationDuration = `${Math.random() * 5 + 3}s`; 
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+
+        // --- Fungsionalitas Pembelian (Trigger Transaksi) ---
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const price = parseFloat(this.dataset.price);
+
+                transactionScreen.style.display = 'flex';
+                
+                transactionAmount.textContent = formatCurrency(price);
+                transactionId.textContent = generateTransactionId();
+
+                window.scrollTo(0, 0); 
+            });
+        });
+
+        // --- Fungsi Format Mata Uang ---
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // --- Fungsi Generate ID Transaksi Sederhana ---
+        function generateTransactionId() {
+            const prefix = 'ALVC';
+            const randomNum = Math.floor(Math.random() * 900000) + 100000; 
+            return `${prefix}${randomNum}`;
+        }
+
+        // --- Tutup Halaman Transaksi ---
+        function closeTransaction() {
+            transactionScreen.style.display = 'none';
+            alert('Terima kasih telah berbelanja! Pembayaran Anda akan segera kami proses setelah konfirmasi.');
+        }
+
+        // --- Salin ID Transaksi ---
+        function copyTransactionId() {
+            const textToCopy = transactionId.textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('ID Transaksi berhasil disalin: ' + textToCopy);
+            }).catch(err => {
+                console.error('Gagal menyalin ID Transaksi: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
